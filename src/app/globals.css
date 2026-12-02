@@ -53,3 +53,10 @@ html,body{overflow-x:clip}
 .gang-premiere .poster-depth{opacity:var(--poster-reveal,1);clip-path:inset(0 calc(46% * (1 - var(--poster-reveal,1))) round 3px);transform:perspective(1400px) translateY(calc(65px * (1 - var(--poster-reveal,1)))) rotateX(calc(16deg * (1 - var(--poster-reveal,1)) + var(--poster-x,0deg))) rotateY(var(--poster-y,0deg)) scale(calc(.92 + .08 * var(--poster-reveal,1)));transition:transform .12s linear,clip-path .12s linear,opacity .12s linear;animation:none}
 .gang-premiere .poster-light-pass{animation:none;transform:translateX(calc(-115% + 230% * var(--poster-reveal,1))) rotate(23deg)}
 @media(prefers-reduced-motion:reduce){.gang-premiere .poster-depth{opacity:1;clip-path:none;transform:none;transition:none}}
+
+/* Keep the phone menu above the hero with an opaque, full-height backdrop. */
+@media(max-width:760px){
+  .header{z-index:100}
+  .nav.nav-open{position:fixed;inset:87px 0 0;z-index:101;display:flex;min-height:calc(100svh - 87px);padding:42px 10% 48px;background:linear-gradient(145deg,#0b100a 0%,#070a07 72%,#151006 100%);border-top:1px solid #59502a;border-bottom:0;box-shadow:0 30px 70px #000d;overflow:auto}
+  .nav.nav-open a{position:relative;z-index:1;font-size:19px;line-height:1.3;color:#f7f0dd}
+}

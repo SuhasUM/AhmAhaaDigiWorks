@@ -18,7 +18,9 @@ export default function Agency(){
   const [menu,setMenu]=useState(false), [motion,setMotion]=useState(false), [loaded,setLoaded]=useState(false);
   useEffect(()=>{
     const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update=()=>setMotion(!media.matches && window.innerWidth>760 && !!document.createElement("canvas").getContext("webgl2"));
+    // Keep the real WebGL sculpture available on capable phones too. The canvas
+    // already runs at a capped pixel ratio and uses the low-power GPU hint.
+    const update=()=>setMotion(!media.matches && !!document.createElement("canvas").getContext("webgl2"));
     update();media.addEventListener("change",update);
     const timer=setTimeout(()=>setLoaded(true),650);
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
